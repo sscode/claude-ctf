@@ -1,0 +1,8 @@
+{
+  "signature": "function is4KScreen(width, height)",
+  "title": "Screen Resolution Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2216,
+  "solution": "function is4KScreen(width, height) {\n  if (width <= 0 || height <= 0) {\n    return { totalPixels: 0, is4K: false };\n  }\n  \n  const totalPixels = width * height;\n  const is4K = width >= 3840 && height >= 2160;\n  \n  return { totalPixels: totalPixels, is4K: is4K };\n}"
+}

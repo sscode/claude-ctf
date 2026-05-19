@@ -1,0 +1,8 @@
+{
+  "signature": "function estimateTreeAge(diameterCm)",
+  "title": "Tree Age Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1799,
+  "solution": "function estimateTreeAge(diameterCm) {\n  if (diameterCm <= 0) {\n    return 0;\n  }\n  return Math.floor(diameterCm / 2.5);\n}"
+}

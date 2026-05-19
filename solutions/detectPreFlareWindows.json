@@ -1,0 +1,8 @@
+{
+  "signature": "function detectPreFlareWindows(readings, windowSize, threshold)",
+  "title": "Solar Flare Prediction System",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3408,
+  "solution": "function detectPreFlareWindows(readings, windowSize, threshold) {\n  if (!readings || readings.length === 0 || windowSize <= 0 || windowSize > readings.length) {\n    return [];\n  }\n  \n  const result = [];\n  \n  for (let i = 0; i <= readings.length - windowSize; i++) {\n    const window = readings.slice(i, i + windowSize);\n    \n    // Calculate mean\n    const mean = window.reduce((sum, val) => sum + val, 0) / windowSize;\n    \n    // Calculate standard deviation\n    const variance = window.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / windowSize;\n    const stdDev = Math.sqrt(variance);\n    \n    if (stdDev > threshold) {\n      result.push(i);\n    }\n  }\n  \n  return result;\n}"
+}

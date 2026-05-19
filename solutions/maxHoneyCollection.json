@@ -1,0 +1,8 @@
+{
+  "signature": "function maxHoneyCollection(honeycomb)",
+  "title": "Beehive Honey Collection Path",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 6428,
+  "solution": "function maxHoneyCollection(honeycomb) {\n  if (!honeycomb || honeycomb.length === 0) return 0;\n  \n  const n = honeycomb.length;\n  const dp = honeycomb.map(row => [...row]);\n  \n  for (let i = n - 2; i >= 0; i--) {\n    for (let j = 0; j < honeycomb[i].length; j++) {\n      const left = dp[i + 1][j];\n      const right = dp[i + 1][j + 1];\n      dp[i][j] += Math.max(left, right);\n    }\n  }\n  \n  return dp[0][0];\n}"
+}

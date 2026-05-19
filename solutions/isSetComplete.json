@@ -1,0 +1,8 @@
+{
+  "signature": "function isSetComplete(player1Games, player2Games)",
+  "title": "Tennis Set Winner",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1986,
+  "solution": "function isSetComplete(player1Games, player2Games) {\n  if (player1Games >= 6 && player1Games - player2Games >= 2) {\n    return true;\n  }\n  if (player2Games >= 6 && player2Games - player1Games >= 2) {\n    return true;\n  }\n  return false;\n}"
+}

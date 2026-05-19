@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateTournamentScore(joustsWon, archeryHits, meleeWins)",
+  "title": "Medieval Tournament Points",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2395,
+  "solution": "function calculateTournamentScore(joustsWon, archeryHits, meleeWins) {\n  if (joustsWon < 0) joustsWon = 0;\n  if (archeryHits < 0) archeryHits = 0;\n  if (meleeWins < 0) meleeWins = 0;\n  \n  return (joustsWon * 10) + (archeryHits * 5) + (meleeWins * 15);\n}"
+}

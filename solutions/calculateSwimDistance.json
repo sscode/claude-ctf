@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateSwimDistance(laps)",
+  "title": "Swimming Pool Lap Counter",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1674,
+  "solution": "function calculateSwimDistance(laps) {\n  if (laps <= 0) {\n    return 0;\n  }\n  return laps * 100;\n}"
+}

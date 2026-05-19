@@ -1,0 +1,8 @@
+{
+  "signature": "function simplifyRoverPath(commands)",
+  "title": "Mars Rover Path Navigator",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3238,
+  "solution": "function simplifyRoverPath(commands) {\n  if (!commands || commands.length === 0) {\n    return \"\";\n  }\n  \n  const stack = [];\n  const opposites = {\n    'F': 'B',\n    'B': 'F',\n    'L': 'R',\n    'R': 'L'\n  };\n  \n  for (let i = 0; i < commands.length; i++) {\n    const command = commands[i];\n    \n    if (stack.length > 0 && stack[stack.length - 1] === opposites[command]) {\n      stack.pop();\n    } else {\n      stack.push(command);\n    }\n  }\n  \n  return stack.join('');\n}"
+}

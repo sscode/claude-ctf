@@ -1,0 +1,8 @@
+{
+  "signature": "function unlockAncientDoor(sequence, pattern)",
+  "title": "Ancient Temple Door Lock",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 4295,
+  "solution": "function unlockAncientDoor(sequence, pattern) {\n  if (!sequence || !pattern || sequence.length === 0 || pattern.length === 0) {\n    return false;\n  }\n  \n  const stack = [];\n  let patternIndex = 0;\n  \n  for (let i = 0; i < sequence.length; i++) {\n    const button = sequence[i];\n    \n    if (button === pattern[patternIndex]) {\n      stack.push(button);\n      patternIndex++;\n      \n      if (patternIndex === pattern.length) {\n        return true;\n      }\n    } else if (stack.length > 0 && stack[stack.length - 1] === button) {\n      stack.pop();\n      patternIndex = Math.max(0, patternIndex - 1);\n    } else {\n      stack.length = 0;\n      patternIndex = 0;\n      \n      if (button === pattern[0]) {\n        stack.push(button);\n        patternIndex = 1;\n      }\n    }\n  }\n  \n  return patternIndex === pattern.length;\n}"
+}

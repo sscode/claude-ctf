@@ -1,0 +1,8 @@
+{
+  "signature": "function minimizeMaxLoad(shards, servers)",
+  "title": "Data Shard Rebalance",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 10655,
+  "solution": "function minimizeMaxLoad(shards, servers) {\n  if (!shards || shards.length === 0 || servers <= 0) return 0;\n  if (servers >= shards.length) return Math.max(...shards);\n  \n  function canDistribute(maxLoad) {\n    let count = 1;\n    let currentLoad = 0;\n    \n    for (let shard of shards) {\n      if (currentLoad + shard > maxLoad) {\n        count++;\n        currentLoad = shard;\n        if (count > servers) return false;\n      } else {\n        currentLoad += shard;\n      }\n    }\n    \n    return true;\n  }\n  \n  let left = Math.max(...shards);\n  let right = shards.reduce((a, b) => a + b, 0);\n  \n  while (left < right) {\n    let mid = Math.floor((left + right) / 2);\n    if (canDistribute(mid)) {\n      right = mid;\n    } else {\n      left = mid + 1;\n    }\n  }\n  \n  return left;\n}"
+}

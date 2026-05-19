@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateLoadTime(images, scripts, cssFiles)",
+  "title": "Website Page Load Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1962,
+  "solution": "function calculateLoadTime(images, scripts, cssFiles) {\n  return (images || 0) * 0.15 + (scripts || 0) * 0.08 + (cssFiles || 0) * 0.05;\n}"
+}

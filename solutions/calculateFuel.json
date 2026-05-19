@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateFuel(distanceKm)",
+  "title": "Spaceship Fuel Efficiency",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1964,
+  "solution": "function calculateFuel(distanceKm) {\n  if (distanceKm <= 0) {\n    return 0;\n  }\n  return (distanceKm / 1000) * 8.5;\n}"
+}

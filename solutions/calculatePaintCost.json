@@ -1,0 +1,8 @@
+{
+  "signature": "function calculatePaintCost(redLiters, blueLiters, yellowLiters)",
+  "title": "Paint Color Mixer",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2302,
+  "solution": "function calculatePaintCost(redLiters, blueLiters, yellowLiters) {\n  const redCost = 12;\n  const blueCost = 15;\n  const yellowCost = 10;\n  \n  return (redLiters || 0) * redCost + (blueLiters || 0) * blueCost + (yellowLiters || 0) * yellowCost;\n}"
+}

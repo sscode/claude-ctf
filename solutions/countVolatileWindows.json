@@ -1,0 +1,8 @@
+{
+  "signature": "function countVolatileWindows(prices, windowSize, threshold)",
+  "title": "Stock Market Volatility Windows",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3184,
+  "solution": "function countVolatileWindows(prices, windowSize, threshold) {\n  if (!prices || prices.length === 0 || windowSize <= 0 || windowSize > prices.length) {\n    return 0;\n  }\n  \n  let count = 0;\n  \n  for (let i = 0; i <= prices.length - windowSize; i++) {\n    let min = prices[i];\n    let max = prices[i];\n    \n    for (let j = i; j < i + windowSize; j++) {\n      min = Math.min(min, prices[j]);\n      max = Math.max(max, prices[j]);\n    }\n    \n    if (max - min > threshold) {\n      count++;\n    }\n  }\n  \n  return count;\n}"
+}

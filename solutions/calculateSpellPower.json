@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateSpellPower(intelligence, staffBonus)",
+  "title": "Wizard Spell Power Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1734,
+  "solution": "function calculateSpellPower(intelligence, staffBonus) {\n  if (typeof intelligence !== 'number' || typeof staffBonus !== 'number') {\n    return 0;\n  }\n  return intelligence * 3 + staffBonus;\n}"
+}

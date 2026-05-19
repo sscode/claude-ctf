@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateHoneyProduction(beehives)",
+  "title": "Beehive Honey Production",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2199,
+  "solution": "function calculateHoneyProduction(beehives) {\n  if (beehives <= 0 || typeof beehives !== 'number') {\n    return 0;\n  }\n  return beehives * 25;\n}"
+}

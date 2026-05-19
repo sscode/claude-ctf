@@ -1,0 +1,8 @@
+{
+  "signature": "function findKeyPosition(keyNumber)",
+  "title": "Piano Key Position Finder",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2767,
+  "solution": "function findKeyPosition(keyNumber) {\n  if (keyNumber < 1 || keyNumber > 88 || !Number.isInteger(keyNumber)) {\n    return \"Invalid key number\";\n  }\n  \n  const distance = keyNumber - 40;\n  \n  if (distance === 0) {\n    return \"Middle C\";\n  } else if (distance > 0) {\n    return `${distance} keys to the right of Middle C`;\n  } else {\n    return `${Math.abs(distance)} keys to the left of Middle C`;\n  }\n}"
+}

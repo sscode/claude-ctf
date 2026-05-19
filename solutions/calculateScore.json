@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateScore(fieldGoals, threePointers, freeThrows)",
+  "title": "Basketball Game Score",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2228,
+  "solution": "function calculateScore(fieldGoals, threePointers, freeThrows) {\n  return (fieldGoals || 0) * 2 + (threePointers || 0) * 3 + (freeThrows || 0) * 1;\n}"
+}

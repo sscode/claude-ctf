@@ -1,0 +1,8 @@
+{
+  "signature": "function detectManaSurges(manaLevels, threshold, minDuration)",
+  "title": "Arcane Energy Surge Monitor",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3516,
+  "solution": "function detectManaSurges(manaLevels, threshold, minDuration) {\n  if (!manaLevels || manaLevels.length === 0 || minDuration <= 0) {\n    return 0;\n  }\n  \n  let surgeCount = 0;\n  let currentSurgeDuration = 0;\n  \n  for (let i = 0; i < manaLevels.length; i++) {\n    if (manaLevels[i] > threshold) {\n      currentSurgeDuration++;\n    } else {\n      if (currentSurgeDuration >= minDuration) {\n        surgeCount++;\n      }\n      currentSurgeDuration = 0;\n    }\n  }\n  \n  if (currentSurgeDuration >= minDuration) {\n    surgeCount++;\n  }\n  \n  return surgeCount;\n}"
+}

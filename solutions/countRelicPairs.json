@@ -1,0 +1,8 @@
+{
+  "signature": "function countRelicPairs(powers, target)",
+  "title": "Mythic Relic Pairing",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2737,
+  "solution": "function countRelicPairs(powers, target) {\n  if (!powers || powers.length < 2) return 0;\n  \n  let count = 0;\n  const seen = new Map();\n  \n  for (let i = 0; i < powers.length; i++) {\n    const complement = target - powers[i];\n    \n    if (seen.has(complement)) {\n      count += seen.get(complement);\n    }\n    \n    seen.set(powers[i], (seen.get(powers[i]) || 0) + 1);\n  }\n  \n  return count;\n}"
+}

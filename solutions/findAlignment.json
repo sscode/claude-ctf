@@ -1,0 +1,8 @@
+{
+  "signature": "function findAlignment(cycles, startDay)",
+  "title": "Ancient Calendar Alignment",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 4216,
+  "solution": "function findAlignment(cycles, startDay) {\n  if (!cycles || cycles.length === 0) return startDay;\n  \n  let day = startDay;\n  \n  while (true) {\n    let allAligned = true;\n    \n    for (let i = 0; i < cycles.length; i++) {\n      if (cycles[i].period === 0) continue;\n      \n      if (day % cycles[i].period !== cycles[i].offset) {\n        allAligned = false;\n        break;\n      }\n    }\n    \n    if (allAligned) {\n      return day;\n    }\n    \n    day++;\n  }\n}"
+}

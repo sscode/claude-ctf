@@ -1,0 +1,8 @@
+{
+  "signature": "function balancingart(input)",
+  "title": "balancingart",
+  "difficulty": "competitive",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 7966,
+  "solution": "function balancingart(input) {\n    const lines = input.trim().split('\\n');\n    let lineIdx = 0;\n    const results = [];\n    \n    while (lineIdx < lines.length) {\n        const n = parseInt(lines[lineIdx]);\n        if (n === 0) break;\n        lineIdx++;\n        \n        const weights = [];\n        for (let i = 0; i < n; i++) {\n            weights.push(parseInt(lines[lineIdx]));\n            lineIdx++;\n        }\n        \n        // Try all possible pivot positions\n        let found = false;\n        for (let pivot = 0; pivot < n; pivot++) {\n            let leftTorque = 0;\n            let rightTorque = 0;\n            \n            // Calculate torques\n            for (let i = 0; i < n; i++) {\n                if (i < pivot) {\n                    leftTorque += weights[i] * (pivot - i);\n                } else if (i > pivot) {\n                    rightTorque += weights[i] * (i - pivot);\n                }\n            }\n            \n            if (leftTorque === rightTorque) {\n                results.push(`Balance at sphere ${pivot + 1}`);\n                found = true;\n                break;\n            }\n        }\n        \n        if (!found) {\n            results.push(\"No balance\");\n        }\n    }\n    \n    return results.join('\\n');\n}"
+}

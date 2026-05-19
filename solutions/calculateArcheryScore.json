@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateArcheryScore(bullseyes, innerRing, outerRing)",
+  "title": "Elf Archery Scoring",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1835,
+  "solution": "function calculateArcheryScore(bullseyes, innerRing, outerRing) {\n  return (bullseyes || 0) * 10 + (innerRing || 0) * 8 + (outerRing || 0) * 5;\n}"
+}

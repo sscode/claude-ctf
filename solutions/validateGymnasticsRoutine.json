@@ -1,0 +1,8 @@
+{
+  "signature": "function validateGymnasticsRoutine(routine)",
+  "title": "Olympic Gymnastics Routine Validator",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 6238,
+  "solution": "function validateGymnasticsRoutine(routine) {\n  const stack = [];\n  const tokens = routine.match(/<\\/?[^>]+>/g) || [];\n  \n  for (let token of tokens) {\n    if (token.startsWith('</')) {\n      // Closing tag\n      const tagName = token.slice(2, -1);\n      if (stack.length === 0 || stack.pop() !== tagName) {\n        return false;\n      }\n    } else {\n      // Opening tag\n      const tagName = token.slice(1, -1);\n      stack.push(tagName);\n    }\n  }\n  \n  return stack.length === 0;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function countStableWeatherPeriods(temps, threshold, minDays)",
+  "title": "Climate Pattern Recognition System",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3577,
+  "solution": "function countStableWeatherPeriods(temps, threshold, minDays) {\n  if (!temps || temps.length < minDays || minDays <= 0) {\n    return 0;\n  }\n  \n  let count = 0;\n  \n  for (let i = 0; i <= temps.length - minDays; i++) {\n    for (let j = i + minDays - 1; j < temps.length; j++) {\n      let min = temps[i];\n      let max = temps[i];\n      \n      for (let k = i; k <= j; k++) {\n        min = Math.min(min, temps[k]);\n        max = Math.max(max, temps[k]);\n      }\n      \n      if (max - min < threshold) {\n        count++;\n      } else {\n        break;\n      }\n    }\n  }\n  \n  return count;\n}"
+}

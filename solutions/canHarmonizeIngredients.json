@@ -1,0 +1,8 @@
+{
+  "signature": "function canHarmonizeIngredients(ingredients, pairs)",
+  "title": "Alchemical Ingredient Harmonizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 4421,
+  "solution": "function canHarmonizeIngredients(ingredients, pairs) {\n  if (ingredients.length === 0) return true;\n  if (ingredients.length % 2 !== 0) return false;\n  \n  const pairMap = new Map();\n  for (const [a, b] of pairs) {\n    pairMap.set(a, b);\n    pairMap.set(b, a);\n  }\n  \n  const ingredientCount = new Map();\n  for (const ingredient of ingredients) {\n    ingredientCount.set(ingredient, (ingredientCount.get(ingredient) || 0) + 1);\n  }\n  \n  const visited = new Set();\n  \n  for (const ingredient of ingredients) {\n    if (visited.has(ingredient)) continue;\n    \n    const complement = pairMap.get(ingredient);\n    if (!complement) return false;\n    \n    const ingredientQty = ingredientCount.get(ingredient) || 0;\n    const complementQty = ingredientCount.get(complement) || 0;\n    \n    if (ingredient === complement) {\n      if (ingredientQty % 2 !== 0) return false;\n    } else {\n      if (ingredientQty !== complementQty) return false;\n    }\n    \n    visited.add(ingredient);\n    visited.add(complement);\n  }\n  \n  return true;\n}"
+}

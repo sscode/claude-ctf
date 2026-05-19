@@ -1,0 +1,8 @@
+{
+  "signature": "function getBatteryPercentage(currentCharge)",
+  "title": "Robot Battery Status",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1997,
+  "solution": "function getBatteryPercentage(currentCharge) {\n  if (currentCharge < 0) return 0;\n  if (currentCharge > 5000) return 100;\n  return Math.round((currentCharge / 5000) * 100);\n}"
+}

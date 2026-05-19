@@ -1,0 +1,8 @@
+{
+  "signature": "function marchingorders(input)",
+  "title": "marchingorders",
+  "difficulty": "competitive",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 8046,
+  "solution": "function marchingorders(input) {\n    const lines = input.trim().split('\\n');\n    const n = parseInt(lines[0]);\n    const order = lines[1];\n    \n    // Try different values of m to find which one produces the given order\n    for (let m = 0; m < 1000000; m++) {\n        // Create initial list of professors (A, B, C, ...)\n        let professors = [];\n        for (let i = 0; i < n; i++) {\n            professors.push(String.fromCharCode(65 + i));\n        }\n        \n        let result = [];\n        let pos = 0;\n        \n        // Simulate the removal process\n        while (professors.length > 0) {\n            // Calculate position to remove\n            pos = m % professors.length;\n            \n            // Remove professor at that position\n            result.push(professors[pos]);\n            professors.splice(pos, 1);\n            \n            // If we removed the last element, reset position to 0\n            // Otherwise, adjust position for circular array\n            if (professors.length > 0) {\n                pos = pos % professors.length;\n            }\n        }\n        \n        // Check if this m produces the desired order\n        if (result.join('') === order) {\n            return m.toString();\n        }\n    }\n    \n    return \"0\";\n}"
+}

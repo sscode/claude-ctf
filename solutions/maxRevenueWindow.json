@@ -1,0 +1,8 @@
+{
+  "signature": "function maxRevenueWindow(revenues, minLen, maxLen)",
+  "title": "Revenue Window Optimizer",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 5423,
+  "solution": "function maxRevenueWindow(revenues, minLen, maxLen) {\n  if (!revenues || revenues.length === 0 || minLen > revenues.length || minLen > maxLen || minLen <= 0) {\n    return 0;\n  }\n  \n  let maxSum = -Infinity;\n  \n  for (let windowSize = minLen; windowSize <= Math.min(maxLen, revenues.length); windowSize++) {\n    let currentSum = 0;\n    \n    for (let i = 0; i < windowSize; i++) {\n      currentSum += revenues[i];\n    }\n    \n    maxSum = Math.max(maxSum, currentSum);\n    \n    for (let i = windowSize; i < revenues.length; i++) {\n      currentSum = currentSum - revenues[i - windowSize] + revenues[i];\n      maxSum = Math.max(maxSum, currentSum);\n    }\n  }\n  \n  return maxSum;\n}"
+}

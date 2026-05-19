@@ -1,0 +1,8 @@
+{
+  "signature": "function maxPaintingsOnWall(paintings, maxHeight)",
+  "title": "Art Gallery Layout Optimizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 7268,
+  "solution": "function maxPaintingsOnWall(paintings, maxHeight) {\n  if (!paintings || paintings.length === 0 || maxHeight <= 0) {\n    return 0;\n  }\n  \n  // Sort paintings by height to use two-pointer technique effectively\n  const sortedPaintings = [...paintings].sort((a, b) => a.height - b.height);\n  \n  let maxCount = 0;\n  let left = 0;\n  \n  while (left < sortedPaintings.length) {\n    let right = left;\n    let currentHeight = 0;\n    let count = 0;\n    \n    // Expand window from left pointer\n    while (right < sortedPaintings.length && currentHeight + sortedPaintings[right].height <= maxHeight) {\n      currentHeight += sortedPaintings[right].height;\n      count++;\n      right++;\n    }\n    \n    maxCount = Math.max(maxCount, count);\n    left++;\n  }\n  \n  return maxCount;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function countBuildOrders(tasks, dependencies)",
+  "title": "Build Order Counter",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 9738,
+  "solution": "function countBuildOrders(tasks, dependencies) {\n  if (tasks.length === 0) return 0;\n  if (tasks.length === 1) return 1;\n  \n  const graph = new Map();\n  const inDegree = new Map();\n  \n  for (const task of tasks) {\n    graph.set(task, []);\n    inDegree.set(task, 0);\n  }\n  \n  for (const [before, after] of dependencies) {\n    graph.get(before).push(after);\n    inDegree.set(after, inDegree.get(after) + 1);\n  }\n  \n  const memo = new Map();\n  \n  function countTopologicalSorts(remaining, currentInDegree) {\n    if (remaining.size === 0) return 1;\n    \n    const key = [...remaining].sort().join(',') + '|' + [...currentInDegree.entries()].sort().map(([k,v]) => k+':'+v).join(',');\n    if (memo.has(key)) return memo.get(key);\n    \n    let count = 0;\n    const available = [];\n    \n    for (const task of remaining) {\n      if (currentInDegree.get(task) === 0) {\n        available.push(task);\n      }\n    }\n    \n    for (const task of available) {\n      const newRemaining = new Set(remaining);\n      newRemaining.delete(task);\n      \n      const newInDegree = new Map(currentInDegree);\n      for (const neighbor of graph.get(task)) {\n        if (newRemaining.has(neighbor)) {\n          newInDegree.set(neighbor, newInDegree.get(neighbor) - 1);\n        }\n      }\n      \n      count += countTopologicalSorts(newRemaining, newInDegree);\n    }\n    \n    memo.set(key, count);\n    return count;\n  }\n  \n  return countTopologicalSorts(new Set(tasks), inDegree);\n}"
+}

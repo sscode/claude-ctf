@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateFoodSupplies(colonists)",
+  "title": "Mars Colony Supply Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2329,
+  "solution": "function calculateFoodSupplies(colonists) {\n  if (colonists <= 0) {\n    return 0;\n  }\n  \n  const foodPerColonistPerDay = 2.5;\n  const journeyDays = 270;\n  \n  return colonists * foodPerColonistPerDay * journeyDays;\n}"
+}

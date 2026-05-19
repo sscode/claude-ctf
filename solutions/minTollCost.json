@@ -1,0 +1,8 @@
+{
+  "signature": "function minTollCost(n, edges, k, start, end)",
+  "title": "Silk Road Coupon Route",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 8348,
+  "solution": "function minTollCost(n, edges, k, start, end) {\n  const graph = Array(n).fill(null).map(() => []);\n  \n  for (const [u, v, cost] of edges) {\n    graph[u].push([v, cost]);\n  }\n  \n  const dist = Array(n).fill(null).map(() => Array(k + 1).fill(Infinity));\n  const pq = [[0, start, 0]];\n  \n  for (let i = 0; i <= k; i++) {\n    dist[start][i] = 0;\n  }\n  \n  while (pq.length > 0) {\n    pq.sort((a, b) => a[0] - b[0]);\n    const [currentCost, node, couponsUsed] = pq.shift();\n    \n    if (currentCost > dist[node][couponsUsed]) continue;\n    \n    for (const [neighbor, cost] of graph[node]) {\n      if (currentCost + cost < dist[neighbor][couponsUsed]) {\n        dist[neighbor][couponsUsed] = currentCost + cost;\n        pq.push([currentCost + cost, neighbor, couponsUsed]);\n      }\n      \n      if (couponsUsed < k && currentCost < dist[neighbor][couponsUsed + 1]) {\n        dist[neighbor][couponsUsed + 1] = currentCost;\n        pq.push([currentCost, neighbor, couponsUsed + 1]);\n      }\n    }\n  }\n  \n  let minCost = Infinity;\n  for (let i = 0; i <= k; i++) {\n    minCost = Math.min(minCost, dist[end][i]);\n  }\n  \n  return minCost === Infinity ? -1 : minCost;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function countPriceSurges(prices, windowSize, threshold)",
+  "title": "Cryptocurrency Price Surge Detector",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 4537,
+  "solution": "function countPriceSurges(prices, windowSize, threshold) {\n  if (!prices || prices.length < windowSize || windowSize < 2) {\n    return 0;\n  }\n  \n  let surgeCount = 0;\n  \n  for (let i = 0; i <= prices.length - windowSize; i++) {\n    let window = prices.slice(i, i + windowSize);\n    let totalGain = 0;\n    let gainCount = 0;\n    let hasConsecutiveIncreases = true;\n    \n    for (let j = 1; j < window.length; j++) {\n      if (window[j] <= window[j - 1]) {\n        hasConsecutiveIncreases = false;\n        break;\n      }\n      let gain = ((window[j] - window[j - 1]) / window[j - 1]) * 100;\n      totalGain += gain;\n      gainCount++;\n    }\n    \n    if (hasConsecutiveIncreases && gainCount > 0) {\n      let averageGain = totalGain / gainCount;\n      if (averageGain > threshold) {\n        surgeCount++;\n      }\n    }\n  }\n  \n  return surgeCount;\n}"
+}

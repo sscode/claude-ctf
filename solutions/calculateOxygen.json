@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateOxygen(astronauts, days)",
+  "title": "Space Station Oxygen Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2767,
+  "solution": "function calculateOxygen(astronauts, days) {\n  if (astronauts <= 0 || days <= 0) {\n    return 0;\n  }\n  return astronauts * days * 550;\n}"
+}

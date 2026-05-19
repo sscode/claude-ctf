@@ -1,0 +1,8 @@
+{
+  "signature": "function maxPortfolioReturn(budget, investments)",
+  "title": "Investment Portfolio Maximizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 4178,
+  "solution": "function maxPortfolioReturn(budget, investments) {\n  if (!investments || investments.length === 0 || budget <= 0) {\n    return 0;\n  }\n  \n  const dp = new Array(budget + 1).fill(0);\n  \n  for (let i = 0; i < investments.length; i++) {\n    const cost = investments[i].cost || investments[i][0];\n    const returnValue = investments[i].return || investments[i].returnValue || investments[i][1];\n    \n    if (cost <= 0 || returnValue <= 0) continue;\n    \n    for (let j = budget; j >= cost; j--) {\n      dp[j] = Math.max(dp[j], dp[j - cost] + returnValue);\n    }\n  }\n  \n  return dp[budget];\n}"
+}

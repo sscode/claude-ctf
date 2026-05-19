@@ -1,0 +1,8 @@
+{
+  "signature": "function countViralPeriods(engagement, baseline, minDuration)",
+  "title": "Viral Content Peak Detector",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2909,
+  "solution": "function countViralPeriods(engagement, baseline, minDuration) {\n  if (!engagement || engagement.length === 0 || minDuration <= 0) {\n    return 0;\n  }\n  \n  let count = 0;\n  let currentStreak = 0;\n  \n  for (let i = 0; i < engagement.length; i++) {\n    if (engagement[i] > baseline) {\n      currentStreak++;\n    } else {\n      if (currentStreak >= minDuration) {\n        count++;\n      }\n      currentStreak = 0;\n    }\n  }\n  \n  if (currentStreak >= minDuration) {\n    count++;\n  }\n  \n  return count;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateMaterialCost(bronzeKg, marbleKg, woodKg)",
+  "title": "Sculpture Material Cost",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2525,
+  "solution": "function calculateMaterialCost(bronzeKg, marbleKg, woodKg) {\n  const bronzeCost = 45;\n  const marbleCost = 30;\n  const woodCost = 8;\n  \n  return (bronzeKg || 0) * bronzeCost + (marbleKg || 0) * marbleCost + (woodKg || 0) * woodCost;\n}"
+}

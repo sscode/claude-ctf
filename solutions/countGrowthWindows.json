@@ -1,0 +1,8 @@
+{
+  "signature": "function countGrowthWindows(sales, minDays)",
+  "title": "Quarterly Sales Trend Analyzer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3163,
+  "solution": "function countGrowthWindows(sales, minDays) {\n  if (!sales || sales.length === 0 || minDays <= 0) {\n    return 0;\n  }\n  \n  let count = 0;\n  let currentWindowLength = 1;\n  \n  for (let i = 1; i < sales.length; i++) {\n    if (sales[i] >= sales[i - 1]) {\n      currentWindowLength++;\n    } else {\n      if (currentWindowLength >= minDays) {\n        count++;\n      }\n      currentWindowLength = 1;\n    }\n  }\n  \n  if (currentWindowLength >= minDays) {\n    count++;\n  }\n  \n  return count;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function minWarpLanes(routes)",
+  "title": "Warp Lane Scheduler",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 5361,
+  "solution": "function minWarpLanes(routes) {\n  if (!routes || routes.length === 0) return 0;\n  \n  const events = [];\n  \n  for (const route of routes) {\n    events.push({ time: route[0], type: 'start' });\n    events.push({ time: route[1], type: 'end' });\n  }\n  \n  events.sort((a, b) => {\n    if (a.time !== b.time) return a.time - b.time;\n    return a.type === 'end' ? -1 : 1;\n  });\n  \n  let maxLanes = 0;\n  let currentLanes = 0;\n  \n  for (const event of events) {\n    if (event.type === 'start') {\n      currentLanes++;\n      maxLanes = Math.max(maxLanes, currentLanes);\n    } else {\n      currentLanes--;\n    }\n  }\n  \n  return maxLanes;\n}"
+}

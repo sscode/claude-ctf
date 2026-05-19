@@ -1,0 +1,8 @@
+{
+  "signature": "function minClimbingEnergy(holds, maxReach)",
+  "title": "Rock Climbing Route Optimizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 4289,
+  "solution": "function minClimbingEnergy(holds, maxReach) {\n  if (!holds || holds.length === 0) return 0;\n  if (maxReach <= 0) return Infinity;\n  \n  const n = holds.length;\n  const dp = new Array(n + 1).fill(Infinity);\n  dp[0] = 0;\n  \n  for (let i = 0; i < n; i++) {\n    if (dp[i] === Infinity) continue;\n    \n    for (let j = 1; j <= maxReach && i + j <= n; j++) {\n      if (i + j === n) {\n        dp[n] = Math.min(dp[n], dp[i]);\n      } else {\n        dp[i + j] = Math.min(dp[i + j], dp[i] + holds[i + j - 1]);\n      }\n    }\n  }\n  \n  return dp[n] === Infinity ? -1 : dp[n];\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function calculatePace(targetMinutes)",
+  "title": "Marathon Pace Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2215,
+  "solution": "function calculatePace(targetMinutes) {\n  if (targetMinutes <= 0) {\n    return 0;\n  }\n  \n  const marathonDistance = 42.195;\n  const pace = targetMinutes / marathonDistance;\n  \n  return Math.round(pace * 100) / 100;\n}"
+}

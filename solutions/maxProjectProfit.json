@@ -1,0 +1,8 @@
+{
+  "signature": "function maxProjectProfit(projects, k)",
+  "title": "Portfolio Projects K-Max Profit",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 6744,
+  "solution": "function maxProjectProfit(projects, k) {\n  if (!projects || projects.length === 0 || k === 0) return 0;\n  \n  projects.sort((a, b) => a[1] - b[1]);\n  \n  const n = projects.length;\n  const dp = Array(n + 1).fill(null).map(() => Array(k + 1).fill(0));\n  \n  for (let i = 1; i <= n; i++) {\n    const [start, end, profit] = projects[i - 1];\n    \n    let lastNonOverlapping = 0;\n    for (let j = i - 1; j >= 1; j--) {\n      if (projects[j - 1][1] <= start) {\n        lastNonOverlapping = j;\n        break;\n      }\n    }\n    \n    for (let j = 0; j <= k; j++) {\n      dp[i][j] = dp[i - 1][j];\n      \n      if (j > 0) {\n        dp[i][j] = Math.max(dp[i][j], dp[lastNonOverlapping][j - 1] + profit);\n      }\n    }\n  }\n  \n  return dp[n][k];\n}"
+}

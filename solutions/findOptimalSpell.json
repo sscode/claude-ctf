@@ -1,0 +1,8 @@
+{
+  "signature": "function findOptimalSpell(runes, k, maxMana, requiredElements)",
+  "title": "Arcane Spell Combination",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 9798,
+  "solution": "function findOptimalSpell(runes, k, maxMana, requiredElements) {\n  if (!runes || runes.length === 0 || k <= 0 || k > runes.length) {\n    return [];\n  }\n  \n  let bestSpell = [];\n  let maxPower = -1;\n  \n  function isValidSpell(spell) {\n    if (spell.length !== k) return false;\n    \n    let totalMana = 0;\n    let elements = new Set();\n    \n    for (let i = 0; i < spell.length; i++) {\n      totalMana += spell[i].mana;\n      elements.add(spell[i].element);\n      \n      if (i > 0 && spell[i].element === spell[i-1].element) {\n        return false;\n      }\n    }\n    \n    if (totalMana > maxMana) return false;\n    \n    for (let req of requiredElements) {\n      if (!elements.has(req)) return false;\n    }\n    \n    return true;\n  }\n  \n  function calculatePower(spell) {\n    return spell.reduce((sum, rune) => sum + rune.power, 0);\n  }\n  \n  function backtrack(start, current) {\n    if (current.length === k) {\n      if (isValidSpell(current)) {\n        let power = calculatePower(current);\n        if (power > maxPower) {\n          maxPower = power;\n          bestSpell = current.map(r => runes.indexOf(r));\n        }\n      }\n      return;\n    }\n    \n    for (let i = start; i < runes.length; i++) {\n      if (current.length === 0 || current[current.length - 1].element !== runes[i].element) {\n        current.push(runes[i]);\n        backtrack(i + 1, current);\n        current.pop();\n      }\n    }\n  }\n  \n  backtrack(0, []);\n  return bestSpell;\n}"
+}

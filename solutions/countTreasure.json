@@ -1,0 +1,8 @@
+{
+  "signature": "function countTreasure(gold, silver, copper)",
+  "title": "Dragon's Treasure Counter",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1814,
+  "solution": "function countTreasure(gold, silver, copper) {\n  return (gold || 0) * 10000 + (silver || 0) * 100 + (copper || 0);\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateBlocks(levels)",
+  "title": "Egyptian Pyramid Builder",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2236,
+  "solution": "function calculateBlocks(levels) {\n  if (levels <= 0) return 0;\n  \n  let totalBlocks = 0;\n  for (let i = 1; i <= levels; i++) {\n    totalBlocks += i * i;\n  }\n  \n  return totalBlocks;\n}"
+}

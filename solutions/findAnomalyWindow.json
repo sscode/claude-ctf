@@ -1,0 +1,8 @@
+{
+  "signature": "function findAnomalyWindow(log, required)",
+  "title": "Log Anomaly Window",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 7928,
+  "solution": "function findAnomalyWindow(log, required) {\n  if (!log || !required || Object.keys(required).length === 0) return \"\";\n  \n  const requiredChars = {};\n  let requiredCount = 0;\n  \n  for (const char in required) {\n    requiredChars[char] = required[char];\n    requiredCount++;\n  }\n  \n  const windowChars = {};\n  let formed = 0;\n  let left = 0, right = 0;\n  let minLen = Infinity;\n  let minLeft = 0;\n  \n  while (right < log.length) {\n    const char = log[right];\n    windowChars[char] = (windowChars[char] || 0) + 1;\n    \n    if (requiredChars[char] && windowChars[char] === requiredChars[char]) {\n      formed++;\n    }\n    \n    while (formed === requiredCount && left <= right) {\n      if (right - left + 1 < minLen) {\n        minLen = right - left + 1;\n        minLeft = left;\n      }\n      \n      const leftChar = log[left];\n      windowChars[leftChar]--;\n      \n      if (requiredChars[leftChar] && windowChars[leftChar] < requiredChars[leftChar]) {\n        formed--;\n      }\n      \n      left++;\n    }\n    \n    right++;\n  }\n  \n  return minLen === Infinity ? \"\" : log.substring(minLeft, minLeft + minLen);\n}"
+}

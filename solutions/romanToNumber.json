@@ -1,0 +1,8 @@
+{
+  "signature": "function romanToNumber(roman)",
+  "title": "Roman Numeral to Number",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3439,
+  "solution": "function romanToNumber(roman) {\n  if (!roman || roman.length === 0) return 0;\n  \n  const romanMap = {\n    'I': 1,\n    'V': 5,\n    'X': 10,\n    'L': 50,\n    'C': 100,\n    'D': 500,\n    'M': 1000\n  };\n  \n  let total = 0;\n  \n  for (let i = 0; i < roman.length; i++) {\n    const current = romanMap[roman[i]];\n    const next = romanMap[roman[i + 1]];\n    \n    if (next && current < next) {\n      total += next - current;\n      i++;\n    } else {\n      total += current;\n    }\n  }\n  \n  return total;\n}"
+}

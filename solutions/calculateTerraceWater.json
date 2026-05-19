@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateTerraceWater(heights)",
+  "title": "River Terrace Volume",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 5238,
+  "solution": "function calculateTerraceWater(heights) {\n  if (!heights || heights.length < 3) return 0;\n  \n  let left = 0;\n  let right = heights.length - 1;\n  let leftMax = 0;\n  let rightMax = 0;\n  let totalWater = 0;\n  \n  while (left < right) {\n    if (heights[left] < heights[right]) {\n      if (heights[left] >= leftMax) {\n        leftMax = heights[left];\n      } else {\n        totalWater += leftMax - heights[left];\n      }\n      left++;\n    } else {\n      if (heights[right] >= rightMax) {\n        rightMax = heights[right];\n      } else {\n        totalWater += rightMax - heights[right];\n      }\n      right--;\n    }\n  }\n  \n  return totalWater;\n}"
+}

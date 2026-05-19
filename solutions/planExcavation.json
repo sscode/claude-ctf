@@ -1,0 +1,8 @@
+{
+  "signature": "function planExcavation(artifacts, dependencies, timeBudget)",
+  "title": "Ancient Site Excavation",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 9814,
+  "solution": "function planExcavation(artifacts, dependencies, timeBudget) {\n  if (!artifacts || artifacts.length === 0 || timeBudget <= 0) {\n    return [];\n  }\n  \n  const n = artifacts.length;\n  const memo = new Map();\n  \n  function canExcavate(mask, artifactId) {\n    for (const dep of dependencies[artifactId] || []) {\n      if (!(mask & (1 << dep))) {\n        return false;\n      }\n    }\n    return true;\n  }\n  \n  function dp(mask, timeLeft) {\n    if (timeLeft <= 0) return [0, []];\n    \n    const key = `${mask},${timeLeft}`;\n    if (memo.has(key)) return memo.get(key);\n    \n    let maxValue = 0;\n    let bestPath = [];\n    \n    for (let i = 0; i < n; i++) {\n      if (mask & (1 << i)) continue;\n      if (!canExcavate(mask, i)) continue;\n      if (artifacts[i].difficulty > timeLeft) continue;\n      \n      const newMask = mask | (1 << i);\n      const [subValue, subPath] = dp(newMask, timeLeft - artifacts[i].difficulty);\n      const totalValue = artifacts[i].value + subValue;\n      \n      if (totalValue > maxValue) {\n        maxValue = totalValue;\n        bestPath = [i, ...subPath];\n      }\n    }\n    \n    memo.set(key, [maxValue, bestPath]);\n    return [maxValue, bestPath];\n  }\n  \n  const [_, result] = dp(0, timeBudget);\n  \n  const excavated = new Set(result);\n  const finalResult = [];\n  \n  for (let i = 0; i < n; i++) {\n    if (excavated.has(i)) {\n      finalResult.push(i);\n    }\n  }\n  \n  return finalResult;\n}"
+}

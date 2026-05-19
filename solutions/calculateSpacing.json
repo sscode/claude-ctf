@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateSpacing(paintingCount)",
+  "title": "Art Gallery Frame Spacing",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2220,
+  "solution": "function calculateSpacing(paintingCount) {\n  if (paintingCount <= 0 || paintingCount % 2 === 0) {\n    return 0;\n  }\n  \n  if (paintingCount === 1) {\n    return 0;\n  }\n  \n  return 12 / (paintingCount - 1);\n}"
+}

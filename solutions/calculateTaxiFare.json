@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateTaxiFare(kilometers)",
+  "title": "Taxi Fare Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1675,
+  "solution": "function calculateTaxiFare(kilometers) {\n  if (kilometers < 0) {\n    return 0;\n  }\n  return 3.50 + (kilometers * 2.00);\n}"
+}

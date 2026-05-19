@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateTrappedWater(heightMap)",
+  "title": "Floodplain Retention Map",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 8623,
+  "solution": "function calculateTrappedWater(heightMap) {\n  if (!heightMap || heightMap.length === 0 || heightMap[0].length === 0) {\n    return 0;\n  }\n  \n  const m = heightMap.length;\n  const n = heightMap[0].length;\n  \n  if (m < 3 || n < 3) {\n    return 0;\n  }\n  \n  const visited = Array(m).fill(null).map(() => Array(n).fill(false));\n  const minHeap = [];\n  \n  for (let i = 0; i < m; i++) {\n    for (let j = 0; j < n; j++) {\n      if (i === 0 || i === m - 1 || j === 0 || j === n - 1) {\n        minHeap.push([heightMap[i][j], i, j]);\n        visited[i][j] = true;\n      }\n    }\n  }\n  \n  minHeap.sort((a, b) => a[0] - b[0]);\n  \n  const directions = [[0, 1], [1, 0], [0, -1], [-1, 0]];\n  let totalWater = 0;\n  \n  while (minHeap.length > 0) {\n    const [height, x, y] = minHeap.shift();\n    \n    for (const [dx, dy] of directions) {\n      const nx = x + dx;\n      const ny = y + dy;\n      \n      if (nx >= 0 && nx < m && ny >= 0 && ny < n && !visited[nx][ny]) {\n        visited[nx][ny] = true;\n        totalWater += Math.max(0, height - heightMap[nx][ny]);\n        minHeap.push([Math.max(height, heightMap[nx][ny]), nx, ny]);\n        minHeap.sort((a, b) => a[0] - b[0]);\n      }\n    }\n  }\n  \n  return totalWater;\n}"
+}

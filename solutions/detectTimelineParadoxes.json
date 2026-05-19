@@ -1,0 +1,8 @@
+{
+  "signature": "function detectTimelineParadoxes(events)",
+  "title": "Historical Timeline Consistency Checker",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 5533,
+  "solution": "function detectTimelineParadoxes(events) {\n  if (!events || events.length === 0) return false;\n  \n  const graph = new Map();\n  const visited = new Set();\n  const recStack = new Set();\n  \n  // Build adjacency list\n  for (const event of events) {\n    if (!graph.has(event.id)) {\n      graph.set(event.id, []);\n    }\n    \n    // Add prerequisites (event must happen after these)\n    if (event.prerequisites) {\n      for (const prereq of event.prerequisites) {\n        if (!graph.has(prereq)) {\n          graph.set(prereq, []);\n        }\n        graph.get(prereq).push(event.id);\n      }\n    }\n    \n    // Add consequences (event must happen before these)\n    if (event.consequences) {\n      for (const consequence of event.consequences) {\n        if (!graph.has(consequence)) {\n          graph.set(consequence, []);\n        }\n        graph.get(event.id).push(consequence);\n      }\n    }\n  }\n  \n  function hasCycle(node) {\n    if (recStack.has(node)) return true;\n    if (visited.has(node)) return false;\n    \n    visited.add(node);\n    recStack.add(node);\n    \n    const neighbors = graph.get(node) || [];\n    for (const neighbor of neighbors) {\n      if (hasCycle(neighbor)) return true;\n    }\n    \n    recStack.delete(node);\n    return false;\n  }\n  \n  for (const node of graph.keys()) {\n    if (!visited.has(node)) {\n      if (hasCycle(node)) return true;\n    }\n  }\n  \n  return false;\n}"
+}

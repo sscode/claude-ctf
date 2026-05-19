@@ -1,0 +1,8 @@
+{
+  "signature": "function minFuelCost(distances, prices, capacity, target)",
+  "title": "Interstellar Fuel Optimization",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 6091,
+  "solution": "function minFuelCost(distances, prices, capacity, target) {\n  if (!distances || !prices || distances.length === 0 || prices.length === 0) {\n    return -1;\n  }\n  \n  const n = distances.length;\n  if (target >= n) return -1;\n  \n  // dp[i] = minimum cost to reach planet i\n  const dp = new Array(n).fill(Infinity);\n  dp[0] = 0;\n  \n  for (let i = 0; i < n; i++) {\n    if (dp[i] === Infinity) continue;\n    \n    let fuel = capacity;\n    let distance = 0;\n    \n    // Try to reach all reachable planets from current planet i\n    for (let j = i + 1; j < n; j++) {\n      distance += distances[j - 1];\n      \n      if (distance > fuel) break;\n      \n      // Calculate cost to refuel at planet i and reach planet j\n      const fuelNeeded = distance;\n      const fuelToBuy = Math.max(0, fuelNeeded - (capacity - fuel));\n      const cost = dp[i] + fuelToBuy * prices[i];\n      \n      dp[j] = Math.min(dp[j], cost);\n      \n      // If we can reach target, also consider not refueling at intermediate stops\n      if (j === target) {\n        dp[j] = Math.min(dp[j], dp[i]);\n      }\n    }\n  }\n  \n  return dp[target] === Infinity ? -1 : dp[target];\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function maxOnTimeInvoices(invoices)",
+  "title": "Invoice Deadline Maximizer",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 6184,
+  "solution": "function maxOnTimeInvoices(invoices) {\n  if (!invoices || invoices.length === 0) return 0;\n  \n  invoices.sort((a, b) => a.deadline - b.deadline);\n  \n  let currentTime = 0;\n  let completed = [];\n  \n  for (let invoice of invoices) {\n    if (currentTime + invoice.processingTime <= invoice.deadline) {\n      completed.push(invoice);\n      currentTime += invoice.processingTime;\n    } else {\n      let maxProcessingTime = invoice.processingTime;\n      let maxIndex = -1;\n      \n      for (let i = 0; i < completed.length; i++) {\n        if (completed[i].processingTime > maxProcessingTime) {\n          maxProcessingTime = completed[i].processingTime;\n          maxIndex = i;\n        }\n      }\n      \n      if (maxIndex !== -1) {\n        currentTime = currentTime - completed[maxIndex].processingTime + invoice.processingTime;\n        completed[maxIndex] = invoice;\n      }\n    }\n  }\n  \n  return completed.length;\n}"
+}

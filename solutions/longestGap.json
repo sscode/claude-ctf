@@ -1,0 +1,8 @@
+{
+  "signature": "function longestGap(heights, minHeight)",
+  "title": "Forest Canopy Gaps",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2422,
+  "solution": "function longestGap(heights, minHeight) {\n  if (!heights || heights.length === 0) {\n    return 0;\n  }\n  \n  let maxGap = 0;\n  let currentGap = 0;\n  \n  for (let i = 0; i < heights.length; i++) {\n    if (heights[i] < minHeight) {\n      currentGap++;\n      maxGap = Math.max(maxGap, currentGap);\n    } else {\n      currentGap = 0;\n    }\n  }\n  \n  return maxGap;\n}"
+}

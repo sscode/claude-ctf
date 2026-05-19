@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateLateFee(daysLate)",
+  "title": "Library Late Fee Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1734,
+  "solution": "function calculateLateFee(daysLate) {\n  if (daysLate <= 0) {\n    return 0;\n  }\n  return daysLate * 0.25;\n}"
+}

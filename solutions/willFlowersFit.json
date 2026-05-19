@@ -1,0 +1,8 @@
+{
+  "signature": "function willFlowersFit(flowerCount, gardenLengthCm)",
+  "title": "Flower Garden Spacing Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1853,
+  "solution": "function willFlowersFit(flowerCount, gardenLengthCm) {\n  if (flowerCount <= 0) return true;\n  if (gardenLengthCm <= 0) return false;\n  return flowerCount * 45 <= gardenLengthCm;\n}"
+}

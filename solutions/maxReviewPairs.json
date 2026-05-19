@@ -1,0 +1,8 @@
+{
+  "signature": "function maxReviewPairs(juniors, seniors, maxDiff)",
+  "title": "Code Review Buddy System",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2902,
+  "solution": "function maxReviewPairs(juniors, seniors, maxDiff) {\n  if (!juniors || !seniors || juniors.length === 0 || seniors.length === 0) {\n    return 0;\n  }\n  \n  juniors.sort((a, b) => a - b);\n  seniors.sort((a, b) => a - b);\n  \n  let pairs = 0;\n  let j = 0, s = 0;\n  \n  while (j < juniors.length && s < seniors.length) {\n    if (Math.abs(juniors[j] - seniors[s]) <= maxDiff) {\n      pairs++;\n      j++;\n      s++;\n    } else if (juniors[j] < seniors[s]) {\n      j++;\n    } else {\n      s++;\n    }\n  }\n  \n  return pairs;\n}"
+}

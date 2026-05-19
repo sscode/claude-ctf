@@ -1,0 +1,8 @@
+{
+  "signature": "function maxOnTimeTasks(tasks)",
+  "title": "Project Deadline Optimizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 5385,
+  "solution": "function maxOnTimeTasks(tasks) {\n  if (!tasks || tasks.length === 0) return 0;\n  \n  // Sort tasks by deadline\n  tasks.sort((a, b) => a.deadline - b.deadline);\n  \n  const n = tasks.length;\n  const dp = new Array(n).fill(0);\n  \n  // dp[i] represents max tasks that can be completed considering tasks 0 to i\n  dp[0] = tasks[0].duration <= tasks[0].deadline ? 1 : 0;\n  \n  for (let i = 1; i < n; i++) {\n    // Option 1: Don't include current task\n    dp[i] = dp[i - 1];\n    \n    // Option 2: Include current task if possible\n    if (tasks[i].duration <= tasks[i].deadline) {\n      let maxPrevTasks = 0;\n      let totalDuration = tasks[i].duration;\n      \n      // Find the latest previous task that can be completed before current task\n      for (let j = i - 1; j >= 0; j--) {\n        if (totalDuration + tasks[j].duration <= tasks[i].deadline) {\n          totalDuration += tasks[j].duration;\n          maxPrevTasks = dp[j];\n          break;\n        }\n      }\n      \n      dp[i] = Math.max(dp[i], maxPrevTasks + 1);\n    }\n  }\n  \n  return dp[n - 1];\n}"
+}

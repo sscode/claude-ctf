@@ -1,0 +1,8 @@
+{
+  "signature": "function countAnomalousWindows(packets, windowSize, threshold)",
+  "title": "Network Traffic Spike Detector",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3028,
+  "solution": "function countAnomalousWindows(packets, windowSize, threshold) {\n  if (!packets || packets.length === 0 || windowSize <= 0 || windowSize > packets.length) {\n    return 0;\n  }\n  \n  let count = 0;\n  \n  for (let i = 0; i <= packets.length - windowSize; i++) {\n    let sum = 0;\n    for (let j = i; j < i + windowSize; j++) {\n      sum += packets[j];\n    }\n    let average = sum / windowSize;\n    if (average > threshold) {\n      count++;\n    }\n  }\n  \n  return count;\n}"
+}

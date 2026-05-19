@@ -1,0 +1,8 @@
+{
+  "signature": "function validateTunnelStructure(blueprint)",
+  "title": "Ant Colony Tunnel Integrity Checker",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3015,
+  "solution": "function validateTunnelStructure(blueprint) {\n  if (!blueprint || blueprint.length === 0) {\n    return true;\n  }\n  \n  const stack = [];\n  const pairs = {\n    ')': '(',\n    ']': '[',\n    '}': '{'\n  };\n  \n  for (let char of blueprint) {\n    if (char === '(' || char === '[' || char === '{') {\n      stack.push(char);\n    } else if (char === ')' || char === ']' || char === '}') {\n      if (stack.length === 0 || stack.pop() !== pairs[char]) {\n        return false;\n      }\n    }\n  }\n  \n  return stack.length === 0;\n}"
+}

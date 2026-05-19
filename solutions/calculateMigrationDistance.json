@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateMigrationDistance(trips)",
+  "title": "Bird Migration Distance",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1730,
+  "solution": "function calculateMigrationDistance(trips) {\n  if (trips < 0) return 0;\n  return trips * 71000;\n}"
+}

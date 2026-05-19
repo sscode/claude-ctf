@@ -1,0 +1,8 @@
+{
+  "signature": "function getDrumForBeat(beatNumber)",
+  "title": "Drum Beat Pattern Generator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2279,
+  "solution": "function getDrumForBeat(beatNumber) {\n  if (beatNumber < 1 || beatNumber > 4) {\n    return 'rest';\n  }\n  \n  if (beatNumber === 1 || beatNumber === 3) {\n    return 'kick';\n  } else if (beatNumber === 2 || beatNumber === 4) {\n    return 'snare';\n  } else {\n    return 'rest';\n  }\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function biotrip(input)",
+  "title": "biotrip",
+  "difficulty": "competitive",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 9300,
+  "solution": "function biotrip(input) {\n    const lines = input.trim().split('\\n');\n    const [n, m] = lines[0].split(' ').map(Number);\n    \n    // Build adjacency list\n    const adj = Array(n + 1).fill(null).map(() => []);\n    for (let i = 1; i <= m; i++) {\n        const [a, b, w] = lines[i].split(' ').map(Number);\n        adj[a].push([b, w]);\n        adj[b].push([a, w]);\n    }\n    \n    // Find shortest paths from node 1 to all other nodes\n    const dist = Array(n + 1).fill(Infinity);\n    const visited = Array(n + 1).fill(false);\n    dist[1] = 0;\n    \n    // Priority queue (min heap)\n    const pq = [[0, 1]]; // [distance, node]\n    \n    while (pq.length > 0) {\n        // Extract minimum\n        pq.sort((a, b) => a[0] - b[0]);\n        const [d, u] = pq.shift();\n        \n        if (visited[u]) continue;\n        visited[u] = true;\n        \n        for (const [v, w] of adj[u]) {\n            if (dist[u] + w < dist[v]) {\n                dist[v] = dist[u] + w;\n                pq.push([dist[v], v]);\n            }\n        }\n    }\n    \n    // Find the maximum distance\n    let maxDist = 0;\n    for (let i = 2; i <= n; i++) {\n        if (dist[i] !== Infinity) {\n            maxDist = Math.max(maxDist, dist[i]);\n        }\n    }\n    \n    // The answer is 2 * maxDist (round trip)\n    return String(2 * maxDist);\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateCookieCost(cookieCount)",
+  "title": "Bakery Discount Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2527,
+  "solution": "function calculateCookieCost(cookieCount) {\n  if (cookieCount <= 0) return 0;\n  \n  const cookiePrice = 2;\n  const freeItems = Math.floor(cookieCount / 4);\n  const paidItems = cookieCount - freeItems;\n  \n  return paidItems * cookiePrice;\n}"
+}

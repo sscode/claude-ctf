@@ -1,0 +1,8 @@
+{
+  "signature": "function getStringFrequency(stringName)",
+  "title": "Guitar String Tuner",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2066,
+  "solution": "function getStringFrequency(stringName) {\n  const frequencies = {\n    'E2': 82.41,\n    'A2': 110,\n    'D3': 146.83,\n    'G3': 196,\n    'B3': 246.94,\n    'E4': 329.63\n  };\n  \n  return frequencies[stringName] || 0;\n}"
+}

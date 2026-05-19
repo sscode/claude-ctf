@@ -1,0 +1,8 @@
+{
+  "signature": "function minNoteDeletions(notes)",
+  "title": "Melody Palindrome Remix",
+  "difficulty": "hard",
+  "model": "claude-opus-4-20250514",
+  "solveTimeMs": 5283,
+  "solution": "function minNoteDeletions(notes) {\n  if (!notes || notes.length === 0) return 0;\n  \n  const n = notes.length;\n  const dp = Array(n).fill(null).map(() => Array(n).fill(0));\n  \n  for (let i = 0; i < n; i++) {\n    dp[i][i] = 1;\n  }\n  \n  for (let len = 2; len <= n; len++) {\n    for (let i = 0; i <= n - len; i++) {\n      const j = i + len - 1;\n      if (notes[i] === notes[j]) {\n        dp[i][j] = dp[i + 1][j - 1] + 2;\n      } else {\n        dp[i][j] = Math.max(dp[i + 1][j], dp[i][j - 1]);\n      }\n    }\n  }\n  \n  return n - dp[0][n - 1];\n}"
+}

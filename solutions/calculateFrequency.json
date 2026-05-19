@@ -1,0 +1,8 @@
+{
+  "signature": "function calculateFrequency(octaveOffset)",
+  "title": "Musical Note Frequency Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 1898,
+  "solution": "function calculateFrequency(octaveOffset) {\n  const baseFrequency = 440;\n  return baseFrequency * Math.pow(2, octaveOffset);\n}"
+}

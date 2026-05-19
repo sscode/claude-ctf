@@ -1,0 +1,8 @@
+{
+  "signature": "function calculatePrimaryTiles(width, height)",
+  "title": "Mosaic Tile Pattern Calculator",
+  "difficulty": "easy",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 2368,
+  "solution": "function calculatePrimaryTiles(width, height) {\n  if (width <= 0 || height <= 0) return 0;\n  \n  let primaryCount = 0;\n  \n  for (let row = 0; row < height; row++) {\n    for (let col = 0; col < width; col++) {\n      if ((row + col) % 2 === 0) {\n        primaryCount++;\n      }\n    }\n  }\n  \n  return primaryCount;\n}"
+}

@@ -1,0 +1,8 @@
+{
+  "signature": "function minChordTransitionCost(chords, transitionCost)",
+  "title": "Guitar Chord Transition Optimizer",
+  "difficulty": "medium",
+  "model": "claude-sonnet-4-20250514",
+  "solveTimeMs": 3782,
+  "solution": "function minChordTransitionCost(chords, transitionCost) {\n  if (!chords || chords.length === 0) return 0;\n  if (chords.length === 1) return 0;\n  \n  const n = chords.length;\n  const dp = new Array(n).fill(Infinity);\n  dp[0] = 0;\n  \n  for (let i = 1; i < n; i++) {\n    for (let j = 0; j < i; j++) {\n      const prevChord = chords[j];\n      const currChord = chords[i];\n      const cost = transitionCost[prevChord] && transitionCost[prevChord][currChord] \n        ? transitionCost[prevChord][currChord] \n        : 0;\n      dp[i] = Math.min(dp[i], dp[j] + cost);\n    }\n  }\n  \n  return dp[n - 1];\n}"
+}
